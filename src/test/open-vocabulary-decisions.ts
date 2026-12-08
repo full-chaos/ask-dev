@@ -586,6 +586,12 @@ export const DECIDED_OPEN_VOCABULARIES: Readonly<Record<string, readonly string[
         "retry_may_succeed",
         "retry_unlikely_to_help",
     ],
+    // Coverage rendering uses the served label and phrasing for every rejection class.
+    "context_fabric_common.v1.schema.json#/$defs/CoverageDetail/properties/rejection_class": [
+        "grounding",
+        "format",
+        "citation",
+    ],
     "context_fabric_investigation_result.v1.schema.json#/properties/refusal_basis": [
         "member_kind_unservable",
         "frame_invariant_violated",

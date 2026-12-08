@@ -249,15 +249,10 @@ again (CHAOS-12593).
    and `src/lib/presentation.test.ts` reads those enums straight out of the
    pinned schema, so a new state fails the suite instead of rendering blank.
 
-Currently pinned: `c4945bb87534b1e2533657b0306be819c1ec38ab` (acr main tip after
-#679). No vendored file changed against the prior content pin
-`a618ca15ff2681cdf7ba24cfd2ddfceb1c31f0da` (`git diff a618ca15 c4945bb8 --` over
-the ten vendored paths is empty); the pin moves because acr widened its served
-surface (evidence refs scoped by `result_id`, truncation/limitation sentences,
-a team's investment mix as its own fact, facts query version v16, a
-committed evidence window) and the
-contract rule is pin-before-proof. ask-dev makes no `source_evidence` call, so
-there is no `result_id` to send.
+Currently pinned: `d69893eb8781cdfe277e028edc460f0cb046c8f1`. Since `ff4ae590`,
+`context_fabric_common.v1.schema.json`, `context_fabric_answer_projection.v1.schema.json`,
+and `context_fabric_investigation_result_origin_state.v1.json` changed. Dev Health Web
+already carries `d69893eb`, so the prior ask-dev pin fails the ACR pin drift check.
 
 Earlier pin: `caaa25a723422bb8a4652aa4914c1bd0084af26b` (verified
 per-file directly against acr's own history, on top of acr main's own

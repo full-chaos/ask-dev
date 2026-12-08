@@ -1,5 +1,5 @@
 {
-  "source_commit": "ff4ae5908c73c740da7e57fce384ec1871f67493",
+  "source_commit": "d69893eb8781cdfe277e028edc460f0cb046c8f1",
   "source_repository": "full-chaos/dev-health-acr",
   "files": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "path": "examples/context_fabric_investigation_result_origin_state.v1.json",
-      "sha256": "19f0e1b7a8d5d5d51340d94025f6586529a661ec340e4542007c0188663eabc6"
+      "sha256": "86735a51627bbbae75c1bc9ebb655365d3c3edd136613803a8dba65caeff6512"
     },
     {
       "path": "examples/context_fabric_investigation_result_render_shapes.v1.json",
@@ -48,11 +48,11 @@
     },
     {
       "path": "schemas/context_fabric_answer_projection.v1.schema.json",
-      "sha256": "8b7f7dd1ae01060dfd4d5993207817d344353567ffbc3e74e845016e126e4687"
+      "sha256": "f8da10d4be2d0b13fd4e4b57c36a28c04fc8b96165c3f54fc8740c85df0511d5"
     },
     {
       "path": "schemas/context_fabric_common.v1.schema.json",
-      "sha256": "0c40bba53fe495621280e2333057ee7a57567c17545c947a5bef29d8bf07606d"
+      "sha256": "e013eb2b83d8fcdcb420893629304de075c026c1bc6d73f2130e0681233e2992"
     },
     {
       "path": "schemas/context_fabric_investigation_event.v1.schema.json",
