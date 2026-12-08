@@ -450,7 +450,9 @@ const ARTIFACT_ROOT = path.join(ROOT, "src/contracts");
 // c2914f0b -> 3a5bf05a: the same SHA as web (web #2034). No file ask-dev vendors changed: acr
 // #2117's throughputForecast `degradedReason` is in `contracts/mcp`, which ask-dev does not vendor.
 // 3a5bf05a -> ff4ae590: the same SHA as web (web main).
-export const SOURCE_COMMIT = "ff4ae5908c73c740da7e57fce384ec1871f67493";
+// ff4ae590 -> d69893eb: changes context_fabric_common.v1 and context_fabric_answer_projection.v1
+// schemas and the context_fabric_investigation_result_origin_state.v1 example.
+export const SOURCE_COMMIT = "d69893eb8781cdfe277e028edc460f0cb046c8f1";
 
 const PRETTIER_OPTIONS = Object.freeze({
     parser: "typescript",
@@ -641,7 +643,7 @@ function readCommittedSourceFiles() {
  * etc. — on fields this bug has nothing to do with; scoped to the one
  * schema that actually needs it instead).
  */
-function stripWindowOptionConditionalsForTypeGeneration(schemaDirectory) {
+function prepareCommonSchemaForTypeGeneration(schemaDirectory) {
     const commonSchemaPath = path.join(schemaDirectory, "context_fabric_common.v1.schema.json");
     const schema = JSON.parse(fs.readFileSync(commonSchemaPath, "utf8"));
     const windowOption = schema.$defs?.WindowOption;
@@ -649,6 +651,20 @@ function stripWindowOptionConditionalsForTypeGeneration(schemaDirectory) {
     delete windowOption.allOf;
     delete windowOption.anyOf;
     delete windowOption.not;
+
+    // The d69893eb array containment rules produce object index signatures
+    // intersected with tuples. Keep their runtime checks in the vendored
+    // schema and compile the existing array shapes without those clauses.
+    const cohortMember = schema.$defs.CohortMember;
+    cohortMember.allOf = cohortMember.allOf.filter(
+        (clause) => clause.properties?.drivers?.contains === undefined,
+    );
+    const cohortMemberDriver = schema.$defs.CohortMemberDriver;
+    cohortMemberDriver.allOf = cohortMemberDriver.allOf.filter(
+        (clause) =>
+            clause.properties?.threshold_labels?.contains === undefined &&
+            clause.if?.properties?.threshold_labels?.contains === undefined,
+    );
     fs.writeFileSync(commonSchemaPath, JSON.stringify(schema));
 }
 
@@ -686,7 +702,7 @@ function replaceAnyTypeOutsideCommentsAndStrings(declarations) {
  * disk before this runs.
  */
 async function generatedModules(schemaDirectory) {
-    stripWindowOptionConditionalsForTypeGeneration(schemaDirectory);
+    prepareCommonSchemaForTypeGeneration(schemaDirectory);
     const modules = {};
     for (const entry of GENERATED_MODULES) {
         const schema = JSON.parse(
